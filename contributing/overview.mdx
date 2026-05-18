@@ -1,0 +1,87 @@
+---
+title: "Contributing to Gramophone"
+description: "How to contribute to Gramophone through code, bug reports, feature requests, and translations. Covers the development workflow and community channels."
+---
+
+Gramophone is open source and welcomes contributions of all kinds — code, bug reports, feature requests, and translations.
+
+## License
+
+Gramophone is released under the [GNU General Public License v3.0](https://github.com/FoedusProgramme/Gramophone/blob/beta/LICENSE) (GPL-3.0-or-later). All contributions must be compatible with this license.
+
+## Community channels
+
+| Channel | Link |
+|---|---|
+| GitHub Issues | [FoedusProgramme/Gramophone/issues](https://github.com/FoedusProgramme/Gramophone/issues) |
+| Telegram discussion | [t.me/FoedusDiscussion](https://t.me/FoedusDiscussion) |
+| Telegram announcements | [t.me/FoedusProgramme](https://t.me/FoedusProgramme) / [t.me/AkaneDev](https://t.me/AkaneDev) |
+
+## Security issues
+
+For security-related or otherwise confidential reports, email **nift4dev@gmail.com** instead of opening a public issue.
+
+## Bug reports
+
+Open a bug report at [GitHub Issues](https://github.com/FoedusProgramme/Gramophone/issues).
+
+When filing a bug report, use the **Bug report** issue template (`[BUG]` prefix in the title) and include:
+
+- A clear description of the bug
+- Steps to reproduce
+- Expected vs actual behavior
+- Screenshots if applicable
+- Device model, Android version, and app version
+
+<Note>
+Open one issue per bug and follow the issue format. Issues that do not follow the format may be closed without further explanation.
+</Note>
+
+## Feature requests
+
+Use the **Feature request** issue template (`[FR]` prefix in the title) and describe:
+
+- The problem your request addresses
+- The solution you would like
+- Any alternatives you have considered
+
+Open one request per issue and follow the format.
+
+## Submitting a pull request
+
+<Steps>
+  <Step title="Fork the repository">
+    Fork [FoedusProgramme/Gramophone](https://github.com/FoedusProgramme/Gramophone) on GitHub and create a branch for your change.
+  </Step>
+  <Step title="Set up the build environment">
+    You need the latest beta version of [Android Studio](https://developer.android.com/studio) and a fast network connection.
+  </Step>
+  <Step title="Initialize submodules">
+    Gramophone includes dependencies such as media3 as git submodules. Run the following before building:
+
+    ```bash
+    git submodule update --init --recursive
+    ```
+  </Step>
+  <Step title="Configure the package type">
+    Create a file named `package.properties` in the root of the repository with the following content:
+
+    ```properties
+    releaseType=SelfBuilt
+    ```
+  </Step>
+  <Step title="Build and test">
+    Open the project in Android Studio, import your app signing key, and verify your changes build and run correctly before submitting.
+  </Step>
+  <Step title="Open a pull request">
+    Push your branch to your fork and open a pull request against the main repository. Describe what the change does and why.
+  </Step>
+</Steps>
+
+## Code style
+
+Gramophone follows standard Android and Kotlin conventions. Match the style of the surrounding code when making changes.
+
+## Related projects
+
+[SongSync](https://github.com/lambada10/songsync) — a related project by a Gramophone contributor for syncing lyrics.

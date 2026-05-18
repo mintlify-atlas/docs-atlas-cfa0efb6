@@ -1,133 +1,63 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
-icon: 'star'
+title: "Gramophone: Sane Android Music Player"
+description: "Gramophone is a lightweight, offline Android music player built with Media3 and Material Design 3, following Android standards strictly."
 ---
 
-## Setting up
+Gramophone is a free, open-source Android music player that brings together the latest Material Design 3 aesthetics with the robustness of Media3/ExoPlayer. It plays your local music library without cloud accounts, ads, or bloat — available on F-Droid, IzzyOnDroid, and Google Play.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Get Gramophone from F-Droid, IzzyOnDroid, or Google Play in minutes.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Build from source" icon="hammer" href="/building-from-source">
+    Build Gramophone yourself using Android Studio.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Music library" icon="music" href="/features/music-library">
+    Browse songs, albums, artists, genres, folders, and playlists.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Synced lyrics" icon="microphone" href="/features/lyrics">
+    LRC, TTML, and SRT lyrics with karaoke word-level synchronization.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## Key features
 
-Everything you need to create world-class documentation.
+<CardGroup cols={2}>
+  <Card title="Material Design 3" icon="palette" href="/features/player">
+    Dynamic Monet color theming and up-to-date Material You design throughout the app.
+  </Card>
+  <Card title="ReplayGain 2.0" icon="volume" href="/features/replaygain">
+    Full ReplayGain 2.0 support with adaptive dynamic range compression.
+  </Card>
+  <Card title="Equalizer support" icon="sliders" href="/features/equalizer">
+    Connect to your favorite system or third-party equalizer app.
+  </Card>
+  <Card title="Settings & customization" icon="gear" href="/settings/appearance">
+    Control appearance, behavior, audio processing, and player UI preferences.
+  </Card>
+</CardGroup>
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+## Get started
 
-## Make your content agent ready
+<Steps>
+  <Step title="Install the app">
+    Download Gramophone from [F-Droid](https://f-droid.org/packages/org.akanework.gramophone/), [IzzyOnDroid](https://apt.izzysoft.de/fdroid/index/apk/org.akanework.gramophone), or [Google Play](https://play.google.com/store/apps/details?id=org.akanework.gramophone). See [Installation](/installation) for details.
+  </Step>
+  <Step title="Grant storage permission">
+    On first launch, Gramophone asks for read access to your audio files. Grant this permission to let it scan your music library via MediaStore.
+  </Step>
+  <Step title="Browse your library">
+    Your music appears automatically, organized by songs, albums, artists, genres, folders, and playlists. Use the search bar to find tracks quickly.
+  </Step>
+  <Step title="Customize your experience">
+    Explore [Settings](/settings/appearance) to configure appearance, audio processing, and playback behavior to match your preferences.
+  </Step>
+</Steps>
 
-Make your docs work for humans and AI agents alike.
+## Supported formats
 
-<Columns cols={2}>
-  <Card
-    title="Prompt component"
-    icon="robot"
-    href="/agent-ready/prompt"
-  >
-    Embed shareable AI prompts readers can copy or open in Cursor.
-  </Card>
-  <Card
-    title="Visibility"
-    icon="eye"
-    href="/agent-ready/visibility"
-  >
-    Show different content to humans and agents reading your docs.
-  </Card>
-  <Card
-    title="Contextual menu"
-    icon="bolt"
-    href="/agent-ready/contextual"
-  >
-    Give readers one-click access to Claude, ChatGPT, Cursor, and more.
-  </Card>
-  <Card
-    title="AI coding tools"
-    icon="wand-magic-sparkles"
-    href="/ai-tools/claude-code"
-  >
-    Set up Claude Code, Cursor, or Windsurf with Mintlify's skill.
-  </Card>
-</Columns>
+Gramophone plays MP3, FLAC, OGG, OPUS, M4A, MKA, WAV, MIDI, and ALAC files. It relies on Android system codecs for most formats, and includes a built-in Java ALAC decoder for lossless Apple audio playback without requiring a system codec.
 
-## Need inspiration?
-
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<Note>
+  Gramophone requires Android 5.0 (API 21) or later. Some audio formats — such as int32 FLAC, xHE-AAC, or Dolby Digital — require specific Android versions or licensed device codecs. See the [FAQ](/contributing/faq) for details.
+</Note>

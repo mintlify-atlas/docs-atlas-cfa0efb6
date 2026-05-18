@@ -1,0 +1,100 @@
+---
+title: "Install Gramophone on Android"
+description: "Download and install Gramophone from F-Droid, IzzyOnDroid, or Google Play. Includes signature verification hashes and beta access instructions."
+---
+
+Gramophone is distributed through three channels. All three carry the same application ID (`org.akanework.gramophone`) but are signed with different certificates — see [Verify the app signature](#verify-the-app-signature) below.
+
+## Choose an installation source
+
+<Tabs>
+  <Tab title="F-Droid">
+    [F-Droid](https://f-droid.org) is a free and open-source Android app repository. Gramophone is built and signed by the F-Droid infrastructure from the public source code, making it the most verifiable option.
+
+    **To install:**
+
+    1. Install the [F-Droid client](https://f-droid.org) on your device if you haven't already.
+    2. Open the F-Droid app and search for **Gramophone**, or visit the package page directly: [f-droid.org/packages/org.akanework.gramophone](https://f-droid.org/packages/org.akanework.gramophone/)
+    3. Tap **Install**.
+
+    F-Droid releases may lag behind GitHub releases by a few days while the build infrastructure processes the new version.
+  </Tab>
+  <Tab title="IzzyOnDroid">
+    [IzzyOnDroid](https://apt.izzysoft.de/fdroid/) is an F-Droid-compatible repository maintained by IzzySoft. It typically carries new Gramophone releases faster than the main F-Droid repository.
+
+    **To install:**
+
+    1. Add the IzzyOnDroid repository to your F-Droid client. Instructions are at [apt.izzysoft.de/fdroid](https://apt.izzysoft.de/fdroid/).
+    2. Search for **Gramophone** in F-Droid, or go directly to: [apt.izzysoft.de/fdroid/index/apk/org.akanework.gramophone](https://apt.izzysoft.de/fdroid/index/apk/org.akanework.gramophone)
+    3. Tap **Install**.
+
+    IzzyOnDroid uses the same certificate as F-Droid and GitHub releases (see [Verify the app signature](#verify-the-app-signature)).
+  </Tab>
+  <Tab title="Google Play">
+    Gramophone is available on the Google Play Store. This build is signed with a separate Play Store certificate — you cannot switch between the Play Store build and the F-Droid/IzzyOnDroid build without uninstalling and reinstalling.
+
+    **To install:**
+
+    1. Open the Google Play Store on your device.
+    2. Search for **Gramophone** by FoedusProgramme, or use the direct link: [play.google.com/store/apps/details?id=org.akanework.gramophone](https://play.google.com/store/apps/details?id=org.akanework.gramophone)
+    3. Tap **Install**.
+
+    <Note>
+      The Play Store build is signed with a different certificate than the F-Droid and IzzyOnDroid builds. If you switch sources, you must uninstall the existing app first or Android will block the installation.
+    </Note>
+  </Tab>
+</Tabs>
+
+## Verify the app signature
+
+You can verify that the APK you installed matches the genuine Gramophone release by checking the signing certificate SHA-256 fingerprint. The fingerprint depends on where you got the app.
+
+| Source | Certificate SHA-256 |
+|--------|-------------------|
+| GitHub releases, F-Droid, IzzyOnDroid | `f451197ad7b80bd1bc981ba38a2c49d471856fb38bcc333676d6e8f8f3ce5d6e` |
+| Google Play | `178869b0f9130d145b53404df4d4e5e311095406cb3c51a3e7a4b03bb3e87786` |
+
+To check the fingerprint on your device, use a package information app or run the following with ADB:
+
+```bash
+adb shell pm get-app-links --user 0 org.akanework.gramophone
+```
+
+For deeper verification, use `apksigner verify --print-certs` against the downloaded APK file.
+
+## Beta access
+
+Beta builds and development previews are distributed through Telegram before they reach the app stores.
+
+- **Announcements channel**: [t.me/FoedusProgramme](https://t.me/FoedusProgramme)
+- **Discussion chat**: [t.me/FoedusDiscussion](https://t.me/FoedusDiscussion)
+
+Beta builds may contain unfinished features or bugs. Use them if you want to test new functionality early and provide feedback.
+
+## Permissions
+
+Gramophone requests the following permissions on first launch:
+
+| Permission | Why it is needed |
+|------------|-----------------|
+| Read audio files (`READ_MEDIA_AUDIO`) | Required to scan your music library via MediaStore. Without this, no songs will appear. |
+| Read media files (`READ_EXTERNAL_STORAGE`, Android 9 and below) | Same purpose as above on older Android versions. |
+| Photos and videos (`READ_MEDIA_IMAGES`, optional) | Used only to display album artwork ("enhanced album covers" feature). This feature is **disabled by default** and can be enabled in Settings. No images are uploaded or processed outside the app. |
+
+Gramophone does not request internet access, location, contacts, microphone, or any other sensitive permissions.
+
+## Supported audio formats
+
+Gramophone can play the following formats: MP3, FLAC, OGG, OPUS, M4A, MKA, WAV, MIDI, and ALAC.
+
+<Note>
+  Gramophone relies on Android system codecs for most formats, so support varies by device and Android version:
+
+  - **OPUS** files are only scanned by MediaStore on Android 10 and later (rename `.opus` to `.ogg` for Android 6+ compatibility).
+  - **int32 (32-bit) FLAC** requires Android 14 or later.
+  - **xHE-AAC** requires Android 9 or later.
+  - **Dolby Digital (AC-3/E-AC-3/AC-4)** requires a device with licensed Dolby decoders.
+  - **ALAC** works on all supported Android versions via Gramophone's built-in Java decoder.
+
+  See the [FAQ](/contributing/faq) for more details.
+</Note>

@@ -1,0 +1,126 @@
+---
+title: "Player Settings: Playback Controls and Queue Behavior"
+description: "Customize Gramophone's player: album art corner radius, cookie cover shape, bold and centered title, content-based colors, and all lyrics display settings."
+---
+
+Customize the appearance and behavior of the full-screen player view.
+
+**Where to find:** three-dot menu → Settings → Player
+
+---
+
+## Full player
+
+### Album round corner
+
+**Preference key:** `album_round_corner` · **Default:** 14 · **Range:** 0 – 28
+
+Sets the corner radius of the album art displayed in the full player. A value of 0 produces square corners; higher values produce more rounded corners.
+
+<Note>
+This setting is disabled while Cookie cover is turned on, because the cookie shape uses its own fixed geometry.
+</Note>
+
+### Bold title
+
+**Preference key:** `bold_title` · **Default:** On
+
+Displays the track title in the full player using a bold (heavier) font weight.
+
+### Centered title
+
+**Preference key:** `centered_title` · **Default:** Off
+
+Centers the track title and artist text in the full player instead of left-aligning them.
+
+### Content based colors
+
+**Preference key:** `content_based_color` · **Default:** On
+
+Generates the player's accent color from the album art of the currently playing track (Monet / dynamic color). This setting is only visible on devices that support dynamic colors (Android 12+ with a capable launcher).
+
+### Default progress bar
+
+**Preference key:** `default_progress_bar` · **Default:** Off
+
+Replaces the custom progress indicator in the full player with a standard Material-styled linear progress bar.
+
+### Audio quality info
+
+**Preference key:** `audio_quality_info` · **Default:** Off
+
+Displays the audio format and quality information (codec, bit depth, sample rate) on the player screen during playback.
+
+### Cookie cover
+
+**Preference key:** `cookie_cover` · **Default:** Off
+
+Renders the album art in a cookie (rounded polygon) shape instead of the standard rectangle.
+
+<Note>
+Enabling Cookie cover disables the Album round corner slider, since the two settings control conflicting album art shapes.
+</Note>
+
+---
+
+## Miscellaneous
+
+### Lyrics configuration
+
+Opens the **Lyrics configuration** sub-screen where you can adjust how synced lyrics are displayed. See the [Lyrics settings](#lyrics-settings) section below.
+
+---
+
+## Lyrics settings
+
+Accessed from Player → Lyrics configuration. These settings control the appearance and behavior of the synced lyrics view.
+
+### Bold lyrics
+
+**Preference key:** `lyric_bold` · **Default:** Off
+
+Uses a heavier font weight for lyric lines.
+
+### Center alignment
+
+**Preference key:** `lyric_center` · **Default:** Off
+
+Centers lyric lines horizontally instead of left-aligning them.
+
+### Status bar lyrics
+
+**Preference key:** `status_bar_lyrics` · **Default:** Off
+
+Displays the current lyric line in the status bar using the MeiZu method.
+
+<Warning>
+Status bar lyrics rely on a device-specific API. This feature is only available on devices that support the MeiZu status bar lyric extension. It will have no effect on unsupported devices.
+</Warning>
+
+### Remove spaces around lyrics
+
+**Preference key:** `trim_lyrics` · **Default:** On
+
+Strips leading and trailing whitespace from each lyric line before display. Some lyric files use intentional leading spaces for artistic effect — disable this setting to preserve them.
+
+### Read multiline lyrics
+
+**Preference key:** `lyric_multiline` · **Default:** Off
+
+Treats all text lines between two sync timestamps as a single lyric block, rather than displaying each line separately. Useful for lyric formats that use multiple text lines per sync point.
+
+### Disable animations
+
+**Preference key:** `lyric_no_animation` · **Default:** Off
+
+Disables the transition animations between lyric lines. Enable this if you find the scrolling animations distracting or if they cause performance issues on older devices.
+
+### Auto-animate translations
+
+**Preference key:** `translation_auto_word` · **Default:** Off
+
+In word-synced lyric playback, applies a linear gradient animation to translation lines that do not have their own word-sync metadata. This makes translations animate in sync with the original line even without per-word timing data.
+
+<Note>
+This setting only has a visible effect when the experimental word-by-word lyric UI is active and the current track has translation lines without word-level sync data.
+</Note>

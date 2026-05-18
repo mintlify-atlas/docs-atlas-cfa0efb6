@@ -1,0 +1,77 @@
+{
+  "projectType": "general",
+  "projectName": "Gramophone",
+  "projectDescription": "A sane, offline Android music player built with Media3 and Material Design 3 that follows Android standards strictly.",
+  "theme": "almond",
+  "primaryColor": "#94cb04",
+  "lightColor": "#545454",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "building-from-source"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "features/music-library",
+              "features/player",
+              "features/lyrics",
+              "features/replaygain",
+              "features/equalizer"
+            ]
+          },
+          {
+            "group": "Settings",
+            "pages": [
+              "settings/appearance",
+              "settings/behavior",
+              "settings/audio",
+              "settings/player"
+            ]
+          },
+          {
+            "group": "Contributing",
+            "pages": [
+              "contributing/overview",
+              "contributing/translations",
+              "contributing/faq"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Material Design 3 with dynamic Monet color theming",
+    "MediaStore-based local music library with fast scanning",
+    "Synced lyrics support for LRC, TTML, and SRT formats with karaoke word-level synchronization",
+    "ReplayGain 2.0 support with adaptive dynamic range compression",
+    "Browse by songs, albums, artists, genres, folders, playlists, and dates",
+    "Support for system and third-party equalizer apps",
+    "ALAC, FLAC, MP3, OGG, OPUS, M4A, MKA, WAV, and MIDI playback",
+    "Lock screen widget and home screen lyric widget",
+    "Android 5.0+ support (minSdk 21)",
+    "Available on F-Droid, IzzyOnDroid, and Google Play"
+  ],
+  "publicApiSurface": [
+    "GramophonePlaybackService (MediaLibraryService / MediaBrowserService)",
+    "MainActivity (android.intent.action.MAIN, SEARCH, MEDIA_PLAY_FROM_SEARCH)",
+    "AudioPreviewActivity (audio/* intent handler)",
+    "org.akanework.gramophone.action.SHUFFLE intent",
+    "LyricWidgetProvider (AppWidgetProvider)",
+    "MediaButtonReceiver",
+    "LrcUtils.parseLyrics()",
+    "ReplayGainAudioProcessor",
+    "SdScanner",
+    "SemanticLyrics (LRC/TTML/SRT parser)"
+  ]
+}

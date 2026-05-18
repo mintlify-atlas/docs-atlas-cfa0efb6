@@ -1,0 +1,74 @@
+---
+title: "Gramophone: A Sane Android Music Player"
+description: "Learn what Gramophone is, what sets it apart from other Android music players, and how Media3 and Material Design 3 power its design."
+---
+
+Gramophone is a free, open-source, offline Android music player built with Media3/ExoPlayer and Material Design 3. It plays your local music library without cloud accounts, subscriptions, or ads — and follows Android platform standards strictly.
+
+The project is licensed under the [GNU General Public License v3.0](https://github.com/FoedusProgramme/Gramophone/blob/beta/LICENSE) and its source code is available on [GitHub](https://github.com/FoedusProgramme/Gramophone).
+
+## Design philosophy
+
+Gramophone exists to be a music player that stays out of your way. Its three guiding principles are:
+
+- **Lightweight** — minimal resource usage, no background telemetry, no bundled streaming features.
+- **Stable** — relies on Media3/ExoPlayer and Android's own MediaStore rather than custom media parsing code.
+- **Standards-compliant** — follows Android platform conventions for navigation, permissions, notifications, and audio focus so the app behaves predictably alongside the rest of the OS.
+
+## Tech stack
+
+| Component | Technology |
+|-----------|------------|
+| Playback engine | [Media3/ExoPlayer](https://developer.android.com/media/media3/exoplayer) |
+| Media session | AndroidX Media3 session |
+| Music discovery | Android [MediaStore](https://developer.android.com/reference/android/provider/MediaStore) |
+| UI toolkit | [Material Design 3](https://m3.material.io/) (Material You) |
+| Language | Kotlin |
+| Minimum Android | 5.0 (API 21) |
+
+Gramophone uses MediaStore to read on-device audio files — it does not scan the filesystem directly or implement its own audio parser. Playback is handled entirely by ExoPlayer, with one exception: ALAC files are decoded by a lightweight bundled Java decoder so they play even when the system lacks an ALAC codec.
+
+## Where to get it
+
+Gramophone is available through three distribution channels:
+
+<Columns cols={3}>
+  <Card title="F-Droid" icon="shield-check" href="https://f-droid.org/packages/org.akanework.gramophone/">
+    Fully open-source build, verified by the F-Droid reproducible-build infrastructure.
+  </Card>
+  <Card title="IzzyOnDroid" icon="shield" href="https://apt.izzysoft.de/fdroid/index/apk/org.akanework.gramophone">
+    Alternative F-Droid-compatible repository with faster release cadence.
+  </Card>
+  <Card title="Google Play" icon="play" href="https://play.google.com/store/apps/details?id=org.akanework.gramophone">
+    Signed with a separate Play Store certificate; see [installation](/installation) for signature details.
+  </Card>
+</Columns>
+
+Beta releases and development previews are announced in the [Telegram channel](https://t.me/FoedusProgramme).
+
+## Supported Android versions
+
+Gramophone runs on Android 5.0 (API level 21) and later. A small number of audio formats require newer Android versions — see the [FAQ](/contributing/faq) for the full compatibility matrix.
+
+## Feature overview
+
+<CardGroup cols={2}>
+  <Card title="Music library" icon="music" href="/features/music-library">
+    Browse by song, album, artist, genre, folder, or playlist. List and grid views with natural sorting.
+  </Card>
+  <Card title="Synced lyrics" icon="microphone" href="/features/lyrics">
+    LRC, TTML, and SRT formats with word- and syllable-level karaoke synchronization.
+  </Card>
+  <Card title="Material Design 3" icon="palette" href="/features/player">
+    Dynamic Monet color theming, adaptive player UI, and themed icon on Android 12 and later.
+  </Card>
+  <Card title="ReplayGain 2.0" icon="volume" href="/features/replaygain">
+    Full ReplayGain 2.0 support for consistent loudness across your library.
+  </Card>
+  <Card title="Equalizer" icon="sliders" href="/features/equalizer">
+    Works with any system or third-party equalizer app via the standard Android audio effects API.
+  </Card>
+  <Card title="Build from source" icon="hammer" href="/building-from-source">
+    Step-by-step guide to building Gramophone locally with Android Studio.
+  </Card>
+</CardGroup>

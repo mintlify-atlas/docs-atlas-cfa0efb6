@@ -1,0 +1,54 @@
+---
+title: "Appearance Settings: Themes and Visual Customization"
+description: "Configure Gramophone's visual appearance: light/dark/follow-system theme, pure black OLED mode, and home screen tab order customization."
+---
+
+Configure how Gramophone looks, including color theme, dark mode behavior, and which library tabs appear in the home screen.
+
+**Where to find:** three-dot menu → Settings → Appearance
+
+---
+
+## Application
+
+### App theme
+
+**Preference key:** `theme_mode` · **Default:** Follow system
+
+Controls the light/dark mode behavior of the app. Changing this takes effect immediately without restarting.
+
+| Value | Behavior |
+|-------|----------|
+| Follow system | Matches the device's system-wide dark/light mode setting |
+| Dark | Forces dark mode regardless of system setting |
+| Light | Forces light mode regardless of system setting |
+
+Gramophone's dark theme uses Material 3 surface colors derived from the system Monet palette on Android 12+. On older Android versions, a neutral dark palette is used.
+
+### Pure dark theme
+
+**Preference key:** `pureDark` · **Default:** Off
+
+Replaces all dark surfaces with pure black (`#000000`).
+
+<Warning>
+Pure black on OLED displays may produce "black crush" — dark details near black can become indistinguishable. Use this only if you specifically want maximum power savings on OLED screens.
+</Warning>
+
+---
+
+## Home screen
+
+### Configure tab order
+
+**Preference key:** `tabs` · **Default:** all tabs visible, in default order
+
+Opens a dialog that lets you reorder the library tabs shown in the home screen and hide tabs you don't use. Tabs dragged below the divider in the dialog are hidden from the home screen.
+
+<Note>
+The app always opens to the first tab in the list. Reorder tabs to control which view appears on launch.
+</Note>
+
+<Tip>
+If you primarily browse by album, move the Albums tab to the top of the list so it appears first when you open Gramophone.
+</Tip>
